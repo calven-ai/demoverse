@@ -28,7 +28,7 @@ On purpose. Real field notes are sparse, logistical, and frequently capture no i
 
 ## Can it write to CRMs other than Salesforce?
 
-HubSpot ships in the box as a structure-only connector ([connectors/hubspot.md](connectors/hubspot.md)). Anything else is a `Connector` implementation away: one interface, one registry entry, one config block, with the HubSpot connector as the worked example ([connectors/build-your-own.md](connectors/build-your-own.md)).
+HubSpot and Pipedrive ship in the box as structure-only connectors ([connectors/hubspot.md](connectors/hubspot.md), [connectors/pipedrive.md](connectors/pipedrive.md)). Anything else is a `Connector` implementation away: one interface, one registry entry, one config block, with the HubSpot connector as the worked example ([connectors/build-your-own.md](connectors/build-your-own.md)).
 
 ## Is a run reproducible?
 

@@ -70,7 +70,7 @@ Two helpers ship alongside: `emptyStats(system)` for a zeroed stats object, and 
 
 ```ts
 export function allConnectors(): Connector[] {
-  return [salesforceConnector, hubspotConnector, driveConnector, slackConnector];
+  return [salesforceConnector, hubspotConnector, pipedriveConnector, driveConnector, slackConnector];
 }
 ```
 
@@ -115,4 +115,4 @@ For a document-store destination, mirror `src/connectors/drive/reconcile.ts` ins
 
 One rule of taste: keep judgment out. A connector translates ledger facts into API calls and never decides *what* the world contains. If you find yourself sampling, randomizing, or writing prose in a connector, that logic belongs in the engine.
 
-Back to [getting started](../getting-started.md) · [architecture](../architecture.md) · shipped connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [Slack](slack.md) · [HubSpot](hubspot.md)
+Back to [getting started](../getting-started.md) · [architecture](../architecture.md) · shipped connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [Slack](slack.md) · [HubSpot](hubspot.md) · [Pipedrive](pipedrive.md)

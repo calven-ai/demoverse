@@ -146,6 +146,7 @@ function main(): void {
     console.log("    npm run sf:purge -- --all           # Salesforce demo records (dry-run first)");
     console.log("    npm run drive:audit                 # find orphaned Drive files");
     console.log("    npm run hubspot:purge               # HubSpot test portal, if used");
+    console.log("    npm run pipedrive:purge             # Pipedrive test company, if used");
     console.log("  Slack threads have no purge command. Archive the channels or leave them.");
   }
   console.log("\nThe clock starts in the past so your world can carry believable history.");

@@ -135,6 +135,7 @@ External purges (all dry-run by default; add `--confirm`):
 ```bash
 npm run sf:purge -- --noncohort|--sample|--activities|--all   # Salesforce (recycle bin, 15 days)
 npm run hubspot:purge                                          # HubSpot (recycling bin, 90 days)
+npm run pipedrive:purge                                        # Pipedrive (restorable 30 days)
 npm run drive:audit -- --purge                                 # Drive orphans (trash, 30 days)
 ```
 
@@ -148,7 +149,7 @@ Slack posts age out on their own on the free plan's 90-day window.
 npm run init -- --force        # regenerate state/ from config; the old ledger is gone
 ```
 
-Order matters when destinations are connected. Purge the external systems *first* (`sf:purge -- --all`, `hubspot:purge`), because the new ledger carries no external ids and cannot clean up after the old one. Drive is the sharpest edge: after any `init --force`, run `npm run drive:audit` and purge the orphans, or a watched-folder integration will happily ingest ghosts of the previous world ([details](connectors/google-drive.md#driveaudit-and-the-orphan-hazard)).
+Order matters when destinations are connected. Purge the external systems *first* (`sf:purge -- --all`, `hubspot:purge`, `pipedrive:purge`), because the new ledger carries no external ids and cannot clean up after the old one. Drive is the sharpest edge: after any `init --force`, run `npm run drive:audit` and purge the orphans, or a watched-folder integration will happily ingest ghosts of the previous world ([details](connectors/google-drive.md#driveaudit-and-the-orphan-hazard)).
 
 ## Real target-account names (optional, advanced)
 
@@ -225,6 +226,7 @@ tested default.
 | `npm run backfill:created-at [-- --dry-run]` | Stamp a deterministic `createdAt` datetime on pre-field opportunities; idempotent |
 | `npm run sf:setup` / `sf:stage-fields` / `sf:purge` | Salesforce provisioning / purge |
 | `npm run hubspot:setup` / `import` / `verify` / `purge` | HubSpot lifecycle |
+| `npm run pipedrive:setup` / `purge` | Pipedrive custom fields / purge |
 | `npm run drive:audit` | Drive orphan audit |
 | `npm run preflight` | Verify planted trends are statistically visible; export CSVs |
 | `npm run test` / `typecheck` / `lint:code` / `format` | Engine development checks |

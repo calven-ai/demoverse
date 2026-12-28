@@ -83,4 +83,4 @@ npm run drive:audit -- --prune-empty --confirm   # trash empty account folders (
 
 Purge moves files to the Drive trash (recoverable for 30 days), never a permanent delete, and only ever touches files the ledger does not claim. Run the audit after any `init --force`, and occasionally as hygiene.
 
-Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Slack](slack.md) · [HubSpot](hubspot.md)
+Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Slack](slack.md) · [HubSpot](hubspot.md) · [Pipedrive](pipedrive.md)

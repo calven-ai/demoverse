@@ -193,7 +193,7 @@ Ingest with `npm run apply -- --ingest`, run `npm run lint`, and show the
 result. The world now exists, entirely locally, with zero credentials.
 
 **Step 5 · Connectors (optional, one at a time).** For each system the user
-wants (Salesforce / Google Drive / Slack / HubSpot): follow the matching guide
+wants (Salesforce / Google Drive / Slack / HubSpot / Pipedrive): follow the matching guide
 in `docs/connectors/`, write the credentials into `.env`, flip
 `enabled: true` in `config/connectors.yaml`, and **verify with the cheapest
 real call** before declaring success (Salesforce: a scoped

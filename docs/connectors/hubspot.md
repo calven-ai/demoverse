@@ -72,4 +72,4 @@ HubSpot is wired two ways, and the difference matters:
 
 It ships disabled because most operators run one CRM. Either way it remains structure-only: transcripts and documents belong to [Drive](google-drive.md), chatter to [Slack](slack.md). It is also the reference implementation for writing your own destination ([build-your-own.md](build-your-own.md)).
 
-Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [Slack](slack.md)
+Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [Slack](slack.md) · [Pipedrive](pipedrive.md)

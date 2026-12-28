@@ -6,6 +6,14 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+- Pipedrive connector, structure only: organizations, persons linked to their
+  organization, and deals in one pipeline linked to both, upserted by a
+  `demo_world_id` custom field over the REST API v2 with an API token.
+  Disabled by default in `config/connectors.yaml`; `npm run pipedrive:setup`
+  creates the custom fields and `npm run pipedrive:purge` removes every tagged
+  record. Guide: `docs/connectors/pipedrive.md`.
+
 ## [0.2.0] - 2026-10-26
 
 ### Added

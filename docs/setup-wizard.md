@@ -26,7 +26,7 @@ The wizard works in phases. Answer in as much or as little detail as you like. A
 
 **6. Prose texture.** Narrative angles (why this buyer is looking), buyer tones, objection themes, timeline pressures, Slack persona voices, win/loss questionnaires. Writes `prose.yaml`, `slack-personas.yaml`, and `surveys.yaml`. The shipped `prose.yaml` defaults are deliberately generic enough to work as-is, so this phase is quick unless you want a distinctive flavor.
 
-`connectors.yaml` is copied through with **every destination disabled**. Connecting external systems is a separate, later step ([Salesforce](connectors/salesforce.md), [Slack](connectors/slack.md), [Drive](connectors/google-drive.md), [HubSpot](connectors/hubspot.md)).
+`connectors.yaml` is copied through with **every destination disabled**. Connecting external systems is a separate, later step ([Salesforce](connectors/salesforce.md), [Slack](connectors/slack.md), [Drive](connectors/google-drive.md), [HubSpot](connectors/hubspot.md), [Pipedrive](connectors/pipedrive.md)).
 
 ## The confirm step
 

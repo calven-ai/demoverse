@@ -41,6 +41,17 @@ salesforce:
 hubspot:
   enabled: false
 
+# Structure-only CRM alternative (organizations, persons, deals). Needs
+# PIPEDRIVE_API_TOKEN + PIPEDRIVE_COMPANY_DOMAIN in .env and a one-time
+# `npm run pipedrive:setup`. Flip on only against a dedicated test company.
+pipedrive:
+  enabled: false
+  # Pipeline deals land in (by name). Omit to use the first pipeline. Open
+  # deals go to the stage named like the engine stage (Discovery, Evaluation,
+  # Proposal, Negotiation), else the stage at the same position in order.
+  # pipeline: Demoverse
+  currency: USD
+
 drive:
   # Flip to true once a dedicated shared Drive folder + service credentials
   # are wired up in .env. Files land under <folder>/<Account Name>/, named

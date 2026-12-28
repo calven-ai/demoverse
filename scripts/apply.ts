@@ -56,7 +56,7 @@ const USAGE: Usage = {
     { name: "--ingest", desc: "Phase 2: validate and file the filled results (+ optional --reconcile)." },
     {
       name: "--reconcile",
-      desc: "Push the ledger into Salesforce/HubSpot/Drive/Slack (idempotent upserts).",
+      desc: "Push the ledger into Salesforce/HubSpot/Pipedrive/Drive/Slack (idempotent upserts).",
     },
     { name: "--dry-run", desc: "Compute and print, but make no writes (ledger or external)." },
     {

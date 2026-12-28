@@ -34,6 +34,7 @@ writes the content** (call transcripts, emails, Slack threads, win-loss
 interviews) from prompts grounded in that ledger, and a curated cohort of deals
 is pushed into [Salesforce](docs/connectors/salesforce.md),
 [HubSpot](docs/connectors/hubspot.md),
+[Pipedrive](docs/connectors/pipedrive.md),
 [Google Drive](docs/connectors/google-drive.md) and
 [Slack](docs/connectors/slack.md) (or
 [your own connector](docs/connectors/build-your-own.md)), where your product
@@ -161,7 +162,8 @@ a free account, and every connector stays off until you flip it on in
 [Salesforce](docs/connectors/salesforce.md) ·
 [Slack](docs/connectors/slack.md) ·
 [Google Drive](docs/connectors/google-drive.md) ·
-[HubSpot](docs/connectors/hubspot.md)
+[HubSpot](docs/connectors/hubspot.md) ·
+[Pipedrive](docs/connectors/pipedrive.md)
 
 Full walkthrough: [docs/getting-started.md](docs/getting-started.md).
 
