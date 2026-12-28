@@ -110,4 +110,4 @@ The safety model: `--noncohort`, `--activities`, and `--all` only touch rows whe
 
 Make dry-running a habit generally: everything that touches this org supports `--dry-run`. Reading a plan takes ten seconds. Reversing a push does not.
 
-Back to [getting started](../getting-started.md) · other connectors: [Drive](google-drive.md) · [Slack](slack.md) · [HubSpot](hubspot.md)
+Back to [getting started](../getting-started.md) · other connectors: [Drive](google-drive.md) · [Slack](slack.md) · [HubSpot](hubspot.md) · [Pipedrive](pipedrive.md)

@@ -9,9 +9,10 @@
 import type { Connector } from "./types.js";
 import { salesforceConnector } from "./salesforce/reconcile.js";
 import { hubspotConnector } from "./hubspot/connector.js";
+import { pipedriveConnector } from "./pipedrive/connector.js";
 import { driveConnector } from "./drive/reconcile.js";
 import { slackConnector } from "./slack/reconcile.js";
 
 export function allConnectors(): Connector[] {
-  return [salesforceConnector, hubspotConnector, driveConnector, slackConnector];
+  return [salesforceConnector, hubspotConnector, pipedriveConnector, driveConnector, slackConnector];
 }

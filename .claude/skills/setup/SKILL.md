@@ -59,6 +59,7 @@ real call before declaring done**:
 | Google Drive | `docs/connectors/google-drive.md` | reconcile, then `npm run drive:audit` |
 | Slack | `docs/connectors/slack.md` | reconcile a weekly-cohort deal; confirm the post |
 | HubSpot | `docs/connectors/hubspot.md` | `npm run hubspot:import -- --dry-run` then verify |
+| Pipedrive | `docs/connectors/pipedrive.md` | `npm run pipedrive:setup` then a scoped `apply -- --ingest --reconcile --opp=<id>` |
 
 Remind the user each time: **dedicated, isolated orgs/workspaces only** (see
 DISCLAIMER.md). Credentials go in `.env` (gitignored), never into config files.

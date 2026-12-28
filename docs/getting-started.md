@@ -161,7 +161,7 @@ Everything above ran credential-free, and it stays useful that way: the ledger, 
 - [Salesforce](connectors/salesforce.md) puts CRM structure and an activity timeline in a free Developer Edition org
 - [Google Drive](connectors/google-drive.md) holds the transcripts, notes, and win-loss documents
 - [Slack](connectors/slack.md) carries the internal chatter from a persona roster
-- [HubSpot](connectors/hubspot.md) is the structure-only CRM alternative
+- [HubSpot](connectors/hubspot.md) and [Pipedrive](connectors/pipedrive.md) are the structure-only CRM alternatives
 - [Build your own](connectors/build-your-own.md) documents the connector contract
 
 Connect them one at a time. A connector runs only when it's enabled in `config/connectors.yaml` **and** its credentials are present in `.env`, and reconcile is idempotent, so re-running picks up whatever became reachable. Only deals in the curated cohort (`state/cohort.json`) ever leave the repo ([why](operations.md#the-cohort)).

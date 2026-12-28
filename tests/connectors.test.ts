@@ -23,7 +23,7 @@ function withConnectors(overrides: Partial<Config["connectors"]>): Config {
 
 test("registry order runs CRMs before Drive before Slack", () => {
   const names = allConnectors().map((c) => c.name);
-  assert.deepEqual(names, ["salesforce", "hubspot", "drive", "slack"]);
+  assert.deepEqual(names, ["salesforce", "hubspot", "pipedrive", "drive", "slack"]);
 });
 
 test("every destination-bound artifact kind has a connectors.yaml mapping", () => {
@@ -46,12 +46,13 @@ test("a disabled connector no-ops with disabled stats and writes nothing", async
   const off = withConnectors({
     salesforce: { ...cfg.connectors.salesforce, enabled: false },
     hubspot: { enabled: false },
+    pipedrive: { ...cfg.connectors.pipedrive, enabled: false },
     drive: { ...cfg.connectors.drive, enabled: false },
     slack: { ...cfg.connectors.slack, enabled: false },
   });
   const world = emptyWorld("connector-test");
   const stats = await reconcileAll(world, off, { dryRun: false });
-  assert.equal(stats.length, 4);
+  assert.equal(stats.length, 5);
   for (const s of stats) {
     assert.equal(s.disabled, true, `${s.system} should be disabled`);
     assert.equal(s.created + s.updated, 0);

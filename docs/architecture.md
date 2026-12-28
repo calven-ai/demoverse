@@ -95,7 +95,7 @@ src/
   generation/    # advance (the simulation step), prompts (grounded builders),
                  # requests (emit/read bundles), ingest (validate + file),
                  # variety (seeded texture axes), names, vocab
-  connectors/    # types.ts (the contract) · registry.ts · salesforce/ hubspot/ drive/ slack/
+  connectors/    # types.ts (the contract) · registry.ts · salesforce/ hubspot/ pipedrive/ drive/ slack/
   pipeline/      # stage machinery (incl. stage-date field derivation)
   domain/        # the firmographic band vocabulary, the one copy in code
   util/          # seeded RNG · argv/usage helper · fs/date/env helpers
@@ -109,7 +109,7 @@ src/
   report.ts      # per-run summaries (runs/<date>-report.md)
   sales-team.ts  # rep roster builder + per-AE time-dependent win modifiers
   use-cases.ts   # primary-use-case assignment and lookup
-scripts/         # init · apply · lint · cohort-* · sf-* · hubspot-* · drive-audit ·
+scripts/         # init · apply · lint · cohort-* · sf-* · hubspot-* · pipedrive-* · drive-audit ·
                  # preflight · assign-use-cases · backfill-created-at ·
                  # check-secrets · lint-prose
 config/          # the Tier-1 world definition (templates in config/templates/)

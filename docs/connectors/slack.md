@@ -135,4 +135,4 @@ Slack is the one destination with an extra gate beyond the cohort: only cohort m
 | A persona still posts with the "APP" badge | No user token for that handle. `npm run slack:repost-as-users` lists them; the key is the exact `handle` |
 | `not_in_channel` for a persona | Add the member to the channel, or grant the `channels:write` user scope and reinstall as that member |
 
-Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [HubSpot](hubspot.md)
+Back to [getting started](../getting-started.md) · other connectors: [Salesforce](salesforce.md) · [Drive](google-drive.md) · [HubSpot](hubspot.md) · [Pipedrive](pipedrive.md)

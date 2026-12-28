@@ -611,6 +611,15 @@ export const ConnectorsConfigSchema = z.object({
       enabled: z.boolean().default(false),
     })
     .prefault({}),
+  pipedrive: z
+    .object({
+      enabled: z.boolean().default(false),
+      /** Pipeline (by name) that deals land in; the first pipeline by order when omitted. */
+      pipeline: z.string().optional(),
+      /** ISO currency code written on every deal. */
+      currency: z.string().length(3).default("USD"),
+    })
+    .prefault({}),
   drive: z
     .object({
       enabled: z.boolean().default(true),
