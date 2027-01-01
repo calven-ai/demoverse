@@ -60,7 +60,16 @@ npm run apply -- --reconcile                        # the cohort
 
 Pipedrive follows the same [cohort gate](../operations.md#the-cohort) and `--opp=` scoping as every destination. Each run lists the existing records once, matches them by `demo_world_id`, and updates instead of creating duplicates. Without both env vars it is skipped with "credentials absent".
 
-## 4. Undo: `pipedrive:purge`
+## 4. Check it: `pipedrive:verify`
+
+```bash
+npm run pipedrive:verify                 # everything the cohort gate pushes
+npm run pipedrive:verify -- --opp=<id>   # one deal, its organization and its persons
+```
+
+`pipedrive:verify` re-derives the records the connector writes for the same scope, lists what the company holds, and reports each record that is missing, shares its `demo_world_id` with another record, carries a different value (name, stage, status, amount, any `demo_world_*` field), or lacks its organization or person link. It only reads, and exits non-zero on any issue, so it is safe to script. Run it after your first push: a clean result confirms the field keys `pipedrive:setup` created are the ones the import writes.
+
+## 5. Undo: `pipedrive:purge`
 
 ```bash
 npm run pipedrive:purge               # dry-run: list + count what would go

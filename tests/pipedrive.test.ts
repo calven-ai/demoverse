@@ -24,6 +24,7 @@ import {
   selectPipeline,
 } from "../src/connectors/pipedrive/import.js";
 import { pipedriveDataset, reconcilePipedrive } from "../src/connectors/pipedrive/connector.js";
+import { verifyPipedriveDataset } from "../src/connectors/pipedrive/verify.js";
 
 // --- fixtures ---------------------------------------------------------------
 
@@ -460,4 +461,52 @@ test("an enabled connector with credentials pushes through the client", async ()
       true,
     );
   });
+});
+
+// --- verify -------------------------------------------------------------------
+
+test("pipedrive:verify finds nothing wrong right after an import", async () => {
+  const fake = new FakePipedrive().provision();
+  const w = world();
+  const dataset = selectPipedriveDataset(w, { kind: "all" });
+  await importPipedriveDataset(fake.client(), w, dataset, { currency: "EUR" });
+  const writes = fake.calls.length;
+
+  const report = await verifyPipedriveDataset(fake.client(), w, dataset, { currency: "EUR" });
+  assert.deepEqual(report.issues, []);
+  assert.deepEqual(report.checked, { organizations: 2, persons: 3, deals: 3 });
+  assert.ok(
+    fake.calls.slice(writes).every((call) => call.startsWith("GET ")),
+    "verify only reads",
+  );
+});
+
+test("pipedrive:verify reports missing, duplicated, changed and unlinked records", async () => {
+  const fake = new FakePipedrive().provision();
+  const w = world();
+  const dataset = selectPipedriveDataset(w, { kind: "all" });
+  await importPipedriveDataset(fake.client(), w, dataset, { currency: "EUR" });
+
+  const deals = fake.records.deals!;
+  const persons = fake.records.persons!;
+  deals.splice(
+    deals.findIndex((r) => r.custom_fields.deal_demo_world_id === "opp-1"),
+    1,
+  );
+  const lost = deals.find((r) => r.custom_fields.deal_demo_world_id === "opp-3")!;
+  lost.status = "open";
+  lost.custom_fields.deal_demo_world_tier = "enterprise";
+  const person = persons.find((r) => r.custom_fields.person_demo_world_id === "contact-opp-2")!;
+  person.org_id = 9999;
+  persons.push({ ...person, id: 555, custom_fields: { ...person.custom_fields } });
+
+  const report = await verifyPipedriveDataset(fake.client(), w, dataset, { currency: "EUR" });
+  const seen = report.issues.map((i) => `${i.kind} ${i.entity} ${i.message.split(":")[0]}`);
+  assert.deepEqual(seen.sort(), [
+    `duplicate contact-opp-2 2 person records share demo_world_id=contact-opp-2 (ids ${person.id}, 555)`,
+    "link contact-opp-2 org_id",
+    "mismatch opp-3 deal.demo_world_tier",
+    "mismatch opp-3 deal.status",
+    "missing opp-1 no deal with demo_world_id=opp-1",
+  ]);
 });
