@@ -13,6 +13,10 @@ All notable changes to this project are documented here. The format follows
   Disabled by default in `config/connectors.yaml`; `npm run pipedrive:setup`
   creates the custom fields and `npm run pipedrive:purge` removes every tagged
   record. Guide: `docs/connectors/pipedrive.md`.
+- `npm run pipedrive:verify` (optionally `-- --opp=<id>`): a read-only check
+  of a Pipedrive push that reports missing or duplicated records, changed
+  values and missing organization or person links, and exits non-zero on any
+  issue.
 
 ## [0.2.0] - 2026-10-26
 

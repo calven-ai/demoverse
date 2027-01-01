@@ -51,6 +51,7 @@
     "hubspot:verify": "tsx scripts/hubspot-verify.ts",
     "hubspot:purge": "tsx scripts/hubspot-purge.ts",
     "pipedrive:setup": "tsx scripts/pipedrive-setup.ts",
+    "pipedrive:verify": "tsx scripts/pipedrive-verify.ts",
     "pipedrive:purge": "tsx scripts/pipedrive-purge.ts",
     "drive:audit": "tsx scripts/drive-audit.ts",
     "sf:setup": "tsx scripts/sf-setup.ts",
